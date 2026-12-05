@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meta Pixel Practice Site</title>
+
+  <!-- PASTE YOUR META PIXEL BASE CODE BELOW THIS LINE -->
+  
+  <!-- END META PIXEL BASE CODE -->
+
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 600px;
+      margin: 60px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+    }
+    button {
+      padding: 12px 18px;
+      margin-right: 10px;
+      margin-top: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #status {
+      margin-top: 20px;
+      padding: 12px;
+      background: #f4f4f5;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Meta Pixel Tracking Lab</h1>
+  <p>PageView fires automatically when this page loads. Click a button below to test standard events:</p>
+
+  <button id="leadBtn">Trigger Lead Event</button>
+  <button id="purchaseBtn">Trigger Purchase ($49.99)</button>
+
+  <div id="status">Waiting for button click...</div>
+
+  <script>
+    const statusBox = document.getElementById('status');
+
+    document.getElementById('leadBtn').addEventListener('click', function () {
+      if (typeof fbq === 'function') {
+        fbq('track', 'Lead', {
+          content_name: 'Free Consultation Form',
+          content_category: 'Digital Marketing'
+        });
+        statusBox.textContent = 'Sent Lead event to Meta Pixel.';
+      } else {
+        statusBox.textContent = 'Meta Pixel base code not found yet.';
+      }
+    });
+
+    document.getElementById('purchaseBtn').addEventListener('click', function () {
+      if (typeof fbq === 'function') {
+        fbq('track', 'Purchase', {
+          value: 49.99,
+          currency: 'USD',
+          content_ids: ['SKU-101'],
+          content_type: 'product'
+        });
+        statusBox.textContent = 'Sent Purchase ($49.99 USD) event to Meta Pixel.';
+      } else {
+        statusBox.textContent = 'Meta Pixel base code not found yet.';
+      }
+    });
+  </script>
+</body>
+</html>
